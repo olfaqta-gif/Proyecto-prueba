@@ -1,0 +1,68 @@
+{
+  "paleta": "dorado",
+  "imagen": "producto.jpg",
+  "gancho": {
+    "kicker": "Mi rutina de bienestar",
+    "linea1": "razones para probar",
+    "linea2": "estas gomitas"
+  },
+  "producto": {
+    "categoria": "Gomitas de manzana",
+    "nombre": "Apple Cider Vinegar Gummies",
+    "nombre_corto": "Nutriplus · Farmasi",
+    "dato": {
+      "destacado": "★★★★★",
+      "texto": "4.96 · 836 reseñas"
+    }
+  },
+  "beneficios": {
+    "titulo": "Por qué las tomo",
+    "lista": [
+      "Vinagre de manzana y vitamina B12",
+      "Sabor manzana, sin azúcar añadida",
+      "Veganas y sin gluten"
+    ]
+  },
+  "cierre": {
+    "frase1": "Cuidarte por dentro",
+    "frase2": "también es un ritual.",
+    "precio": "",
+    "boton_pre": "Escríbeme",
+    "palabra": "INFO",
+    "usuario": "@isamejiach",
+    "aviso": "Distribuidora independiente Farmasi. Calificación publicada en la tienda oficial de la marca. Suplemento alimenticio: no pretende diagnosticar, tratar ni curar enfermedades. Los resultados varían."
+  },
+  "caption": {
+    "texto": "3 razones por las que estas gomitas están en mi rutina 🤍\n\nHello ustedes. Les presento las Apple Cider Vinegar Gummies de Nutriplus:\n\n🍎 Vinagre de manzana, granada y vitamina B12\n🍬 Sabor a manzana, sin azúcar añadida\n🌿 Veganas y sin gluten\n\nSon dos al día (una y una) y se me hace muy fácil no olvidarlas. Las estoy probando y les voy contando cómo me va 🤍\n\n⭐ 4.96 de calificación en 836 reseñas en la tienda oficial.\n\nChicas, escríbanme INFO por mensaje y les cuento cómo pedirlas.",
+    "hashtags": [
+      "farmasi",
+      "nutriplus",
+      "vinagredemanzana",
+      "applecidervinegar",
+      "gomitas",
+      "bienestar",
+      "autocuidado",
+      "farmasihonduras",
+      "tegucigalpa"
+    ],
+    "aviso": "Distribuidora independiente Farmasi. Suplemento alimenticio como parte de una alimentación balanceada; consulta a tu médico si tienes alguna condición. Los resultados varían."
+  },
+  "estilo": "razones",
+  "formatos": ["9x16"],
+  "estilos": {
+    "razones": {
+      "gancho": {
+        "kicker": "Apple Cider Vinegar Gummies",
+        "linea1": "razones para probar",
+        "linea2": "estas gomitas"
+      },
+      "beneficios": {
+        "lista": [
+          "Vinagre de manzana y vitamina B12",
+          "Sabor manzana, sin azúcar añadida",
+          "Veganas y sin gluten"
+        ]
+      }
+    }
+  }
+}
