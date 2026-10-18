@@ -51,7 +51,7 @@ LARGOS = {
 }
 OBLIGATORIOS = ['imagen', 'gancho.linea1', 'gancho.linea2', 'producto.categoria', 'producto.nombre',
                 'beneficios.titulo', 'beneficios.lista', 'cierre.frase1', 'cierre.frase2',
-                'cierre.palabra', 'cierre.aviso', 'caption.texto', 'caption.hashtags']
+                'cierre.palabra', 'caption.texto', 'caption.hashtags']
 
 
 def get(o, path):
@@ -96,8 +96,6 @@ def armar_caption(f):
     c = f.get('caption', {})
     tags = ' '.join('#' + t.lstrip('#') for t in c.get('hashtags', []))
     partes = [c.get('texto', '').strip(), tags]
-    if c.get('aviso'):
-        partes.append(c['aviso'].strip())
     return '\n\n'.join(p for p in partes if p) + '\n'
 
 

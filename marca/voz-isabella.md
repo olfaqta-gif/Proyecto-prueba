@@ -114,4 +114,6 @@ Mientras haya `PENDIENTE`, los agentes escriben así:
 - Sin precios salvo que ella los dé; sin porcentajes de resultados; sin promesas médicas
   ("cura", "elimina el acné"), de peso ni de ganar dinero.
 - Sin su familia en ninguna pieza.
+- Sin aviso de "Distribuidora independiente Farmasi" ni letra pequeña legal en videos ni captions:
+  ella no lo quiere.
 - Nada se publica en redes sin que ella lo pida.

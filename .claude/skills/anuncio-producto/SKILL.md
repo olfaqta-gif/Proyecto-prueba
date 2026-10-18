@@ -48,7 +48,8 @@ reemplaza todo. Reglas de copy:
     `linea2` = "este té" / "este sérum"; razones un poco más completas (≤ 34 caracteres).
 - **Formatos**: por defecto salen los 4 (9:16, 4:5, 1:1, 16:9). Usa `formatos` en la ficha
   solo si Isabella pide menos.
-- **Aviso**: siempre aclarar "Distribuidora independiente Farmasi" y que los resultados varían.
+- **Sin aviso**: Isabella no quiere el aviso de "Distribuidora independiente Farmasi" ni letra pequeña en sus
+  videos ni captions: deja `cierre.aviso` y `caption.aviso` vacíos o sin poner.
 - **Caption**: primera línea = gancho (se ve antes del "ver más"), luego beneficios con
   emojis, prueba social si existe, y el llamado a escribir la palabra clave. 5–12 hashtags
   en español, mezclando marca (#farmasi), producto y necesidad. Sin el símbolo # en la lista.

@@ -8,7 +8,7 @@ cuadro por cuadro y el mismo sintetizador de sonido, pero como plantilla. Cambia
 producto es cambiar una ficha, no el código.
 
 ```
-ficha.json + foto  ──►  generar.py  ──►  caption.txt                    (texto + hashtags + aviso)
+ficha.json + foto  ──►  generar.py  ──►  caption.txt                    (texto + hashtags)
                                      └─►  <estilo>/anuncio-<formato>.html   (animación, se abre en el navegador)
                                           <estilo>/previa-<formato>.jpg     (cuadros clave para revisar)
                                           <estilo>/anuncio-<formato>.mp4    (con --video: 30 fps + audio)
@@ -31,7 +31,7 @@ la ficha, revisar la previa, renderizar y entregar).
 ## Lo que no cambia (el concepto)
 
 En todos los estilos: la marca FARMASi, la foto real del producto, la paleta de colores,
-el botón "Escríbeme “PALABRA”" al final y el aviso legal. Así todo se reconoce como tuyo
+el botón "Escríbeme “PALABRA”" al final. Así todo se reconoce como tuyo
 aunque cada video se vea distinto.
 
 ## Estilos
@@ -82,10 +82,10 @@ texto al otro). Por defecto salen los 4; `"formatos": ["9x16", "4x5"]` en la fic
 | `cierre.precio` | opcional: precio u oferta | 40 |
 | `cierre.boton_pre` + `palabra` | "Escríbeme" + palabra clave | 12 |
 | `cierre.usuario` | opcional: @usuario | — |
-| `cierre.aviso` | aviso legal en letra pequeña | — |
+| `cierre.aviso` | no se usa: Isabella no quiere aviso de distribuidora ni letra pequeña | — |
 | `caption.texto` | caption completo (usa `\n` para saltos) | — |
 | `caption.hashtags` | lista sin `#`, máx. 30 | — |
-| `caption.aviso` | opcional: aviso al final del caption | — |
+| `caption.aviso` | no se usa (sin aviso en el caption) | — |
 | `voz` | opcional: `{"archivo": "voz.mp3", "inicio": 0.3, "guion": "…"}` | — |
 | `estilo` | opcional: `clasico` (defecto), `favorito` o `razones` | — |
 | `formatos` | opcional: lista, p. ej. `["9x16", "1x1"]` (defecto: los 4) | — |
