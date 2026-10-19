@@ -114,7 +114,7 @@ def textos(obj):
 
 
 def revisar_caption(cap):
-    """Revisa un caption: gancho corto, llamado a la acción, 5 a 12 hashtags y aviso."""
+    """Revisa un caption: gancho corto, llamado a la acción y 5 a 12 hashtags (Isabella no usa aviso de distribuidora)."""
     if isinstance(cap, dict):
         texto, tags, aviso = cap.get('texto', ''), cap.get('hashtags') or [], cap.get('aviso', '')
     else:
@@ -126,7 +126,6 @@ def revisar_caption(cap):
         'gancho corto (primera línea de 90 letras o menos)': 0 < len(primera) <= 90,
         'llamado a la acción (escríbeme, cuéntame…)': bool(LLAMADO.search(texto)),
         'entre 5 y 12 hashtags': 5 <= len(tags) <= 12,
-        'aviso de distribuidora independiente': bool(aviso),
         'sin precios ni promesas': not problemas_de_texto(texto),
     }
     return pruebas

@@ -29,8 +29,7 @@
     "precio": "",
     "boton_pre": "Escríbeme",
     "palabra": "TÉ",
-    "usuario": "",
-    "aviso": "Distribuidora independiente Farmasi. Calificación publicada en la tienda oficial de la marca. Este producto no pretende diagnosticar, tratar ni curar enfermedades."
+    "usuario": ""
   },
   "caption": {
     "texto": "¿Necesitas un momento solo para ti? 🫖\n\nEl Serenity Earl Grey Tea de Nutriplus es mi pausa favorita del día:\n🌸 Sabor floral a bergamota\n🍬 Sin azúcar\n🧊 Viene en sobre: lo disuelves en agua fría o caliente, en casa o donde estés\n\n⭐ 5 de calificación en 51 reseñas.\n\n👉 Escríbeme \"TÉ\" por mensaje y te cuento cómo pedirlo.",
@@ -44,8 +43,7 @@
       "bienestar",
       "relax",
       "farmasilatina"
-    ],
-    "aviso": "Distribuidora independiente Farmasi. Este producto no pretende diagnosticar, tratar ni curar enfermedades."
+    ]
   },
   "estilo": "clasico",
   "estilos": {
