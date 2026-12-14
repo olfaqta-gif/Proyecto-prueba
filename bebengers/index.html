@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>BEBENGERS · Doomsday</title>
+<script src="config.js"></script>
+<style>
+  @font-face { font-family: 'Russo'; src: url(fuentes/russo-one.woff2) format('woff2'); }
+  @font-face { font-family: 'Orbi'; src: url(fuentes/orbitron-700.woff2) format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Orbi'; src: url(fuentes/orbitron-900.woff2) format('woff2'); font-weight: 900; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #escena { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000;
+            transform-origin: 0 0; }
+  .capa { position: absolute; inset: 0; }
+  #mundo { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+  #emblema { position: absolute; left: 210px; top: -210px; width: 1500px; height: 1500px; }
+  #rayos { position: absolute; inset: 0; mix-blend-mode: screen; }
+  #vineta { background: radial-gradient(ellipse 75% 70% at 50% 48%, rgba(0,0,0,0) 40%, rgba(0,0,0,.85) 100%); }
+  #grano { mix-blend-mode: overlay; opacity: .16; width: 1920px; height: 1080px; }
+  #flash { background: radial-gradient(ellipse at 50% 48%, #f4fff0 0%, #9cff9a 35%, rgba(40,120,50,0) 75%); opacity: 0; mix-blend-mode: screen; }
+  .barra { position: absolute; left: 0; right: 0; height: 138px; background: #000; }
+  #negro { background: #000; }
+
+  /* ---------- Título ---------- */
+  #titulo { position: absolute; left: 0; right: 0; top: 330px; height: 420px; transform-origin: 50% 45%; }
+  .letras { position: absolute; left: 0; right: 0; top: 70px; text-align: center; white-space: nowrap;
+            font-family: 'Russo'; font-size: 236px; line-height: 1; letter-spacing: -2px;
+            transform: skewX(-9deg); }
+  .letras .grande { font-size: 1.3em; letter-spacing: -8px; position: relative; top: .04em; }
+  .sil   { color: #030604; text-shadow: 0 0 2px rgba(150,255,140,.9), 0 0 18px rgba(80,220,90,.35); transform-origin: 50% 50%; }
+  .halo  { color: #0b1a0e; -webkit-text-stroke: 26px #07120a;
+           text-shadow: 0 0 34px rgba(80,255,110,.55), 0 0 90px rgba(60,220,80,.35); }
+  .metal { color: transparent; -webkit-background-clip: text; background-clip: text; }
+  .filo  { color: transparent; -webkit-text-stroke: 3px rgba(185,255,170,.95); filter: drop-shadow(0 0 6px rgba(120,255,120,.9)); }
+  #arco  { position: absolute; left: 0; top: 0; overflow: visible; }
+
+  #sello { position: absolute; top: 0; left: 50%; display: flex; align-items: stretch; transform: translateX(-10%);
+           font-family: 'Russo'; font-size: 54px; line-height: 1; box-shadow: 0 0 26px rgba(0,0,0,.8); }
+  #sello .rojo { background: linear-gradient(#e2202a, #9f0d14); color: #fff; padding: 10px 16px 8px;
+                 border: 3px solid #f0f0f0; text-shadow: 0 2px 2px rgba(0,0,0,.4); letter-spacing: -1px; }
+  #sello .gris { background: linear-gradient(#dfe2e0, #a9aeab); color: #4a1013; padding: 10px 14px 8px;
+                 border: 3px solid #f0f0f0; border-left: 0; letter-spacing: -1px; }
+
+  #sub { position: absolute; left: 0; right: 0; top: 374px; text-align: center; }
+  #sub .txt { position: relative; display: inline-block; font-family: 'Orbi'; font-weight: 900; font-size: 92px;
+              letter-spacing: .42em; padding-left: .42em; line-height: 1; transform: skewX(-9deg); }
+  #sub .t1 { color: #06120a; -webkit-text-stroke: 12px #04100a; position: absolute; left: .42em; top: 0; }
+  #sub .t2 { color: transparent; -webkit-background-clip: text; background-clip: text; position: relative;
+             background-image: linear-gradient(180deg, #d8ffc8 0%, #74f05f 40%, #29c437 60%, #138a22 100%);
+             filter: drop-shadow(0 0 14px rgba(80,255,100,.55)); }
+  .linea { position: absolute; height: 7px; background: linear-gradient(#ffffff, #9aa59f 60%, #556059);
+           box-shadow: 0 0 0 3px #050a07, 0 0 14px rgba(120,255,130,.45); }
+
+  /* ---------- Textos finales ---------- */
+  .centro { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+  #vision { top: 455px; }
+  #vision .peq { font-family: 'Orbi'; font-weight: 700; font-size: 26px; letter-spacing: .4em; color: #e8f0ec; margin-bottom: 10px; }
+  #vision .gr  { display: inline-block; font-family: 'Orbi'; font-weight: 900; font-size: 100px; letter-spacing: .04em;
+                 color: transparent; -webkit-background-clip: text; background-clip: text;
+                 filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 18px rgba(180,200,255,.5)); }
+  #vision .marco { display: inline-block; padding: 6px 30px 14px; border-top: 3px solid rgba(230,240,255,.8); border-bottom: 3px solid rgba(230,240,255,.8); }
+  #fecha { top: 495px; font-family: 'Orbi'; font-weight: 700; font-size: 70px; letter-spacing: .22em;
+           color: #d5dcd8; text-shadow: 0 0 20px rgba(0,0,0,.9), 0 0 30px rgba(140,255,150,.25); }
+  #cuenta { top: 470px; }
+  #cuenta .num { font-family: 'Orbi'; font-weight: 700; font-size: 66px; letter-spacing: .12em; color: #e3e9e6;
+                 text-shadow: 0 0 20px rgba(0,0,0,.9), 0 0 26px rgba(140,255,150,.25); display: flex; justify-content: center; gap: 0; }
+  #cuenta .grupo { display: flex; flex-direction: column; align-items: center; width: 190px; }
+  #cuenta .sep { width: 40px; }
+  #cuenta .lab { font-family: 'Orbi'; font-weight: 700; font-size: 19px; letter-spacing: .3em; color: #b7c1bc; margin-top: 12px; text-shadow: none; }
+</style>
+</head>
+<body>
+<div id="escena">
+  <div id="mundo">
+    <img id="emblema" alt="">
+    <canvas id="rayos" width="1920" height="1080"></canvas>
+  </div>
+  <div id="vineta" class="capa"></div>
+
+  <div id="titulo">
+    <div id="sello"><span class="rojo"></span><span class="gris"></span></div>
+    <svg id="arco" width="1920" height="420"></svg>
+    <div class="letras halo"></div>
+    <div class="letras metal"></div>
+    <div class="letras filo"></div>
+    <div id="sub">
+      <div class="txt"><span class="t1"></span><span class="t2"></span></div>
+    </div>
+    <div class="letras sil"></div>
+  </div>
+
+  <div id="vision" class="centro"><div class="peq"></div><div class="marco"><span class="gr"></span></div></div>
+  <div id="fecha" class="centro"></div>
+  <div id="cuenta" class="centro"><div class="num"></div></div>
+
+  <div id="flash" class="capa"></div>
+  <canvas id="grano" class="capa" width="960" height="540"></canvas>
+  <div class="barra" style="top:0"></div>
+  <div class="barra" style="bottom:0"></div>
+  <div id="negro" class="capa"></div>
+</div>
+
+<script>
+const C = window.CFG, T = C.tiempos, W = 1920, H = 1080;
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+
+// ---------- utilidades ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eio = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eout = (p) => 1 - Math.pow(1 - p, 3);
+const ein = (p) => p * p * p;
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// aparece entre a y a+fi, se queda, y se va entre b-fo y b
+const ventana = (t, a, b, fi = .6, fo = .6) => Math.min(prog(t, a, a + fi), 1 - prog(t, b - fo, b));
+
+// ---------- emblema (anillo + "B" con vitrales verdes detrás) ----------
+function emblemaSVG() {
+  let mull = '';
+  for (let x = 90; x <= 910; x += 82) mull += `<rect x="${x}" y="0" width="9" height="1000"/>`;
+  for (let y = 60; y <= 960; y += 128) mull += `<rect x="0" y="${y}" width="1000" height="8"/>`;
+  for (let i = 0; i < 7; i++) mull += `<rect x="${130 + i * 120}" y="0" width="5" height="1000" transform="rotate(${i % 2 ? 18 : -18} ${130 + i * 120} 500)"/>`;
+  const B = 'M372 112 L372 888 M372 146 H572 A172 172 0 0 1 572 490 H372 M372 490 H600 A199 199 0 0 1 600 870 H372';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1500" height="1500">
+  <defs>
+    <radialGradient id="vid" cx="50%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#f0ffe2"/><stop offset=".22" stop-color="#9df58a"/>
+      <stop offset=".55" stop-color="#2f9e3c"/><stop offset="1" stop-color="#041d0b"/>
+    </radialGradient>
+    <linearGradient id="met" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#26302a"/><stop offset=".5" stop-color="#0c120e"/><stop offset="1" stop-color="#1a221c"/>
+    </linearGradient>
+    <filter id="manchas" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.03" numOctaves="4" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.01  0 0 0 0 0.05  0 0 0 0 0.02  2.4 0 0 0 -0.95"/>
+    </filter>
+    <filter id="hojas" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.75  0 0 0 0 1  0 0 0 0 0.6  0 2.2 0 0 -1.25"/>
+    </filter>
+    <clipPath id="dentro"><circle cx="500" cy="500" r="430"/></clipPath>
+  </defs>
+  <g clip-path="url(#dentro)">
+    <rect width="1000" height="1000" fill="url(#vid)"/>
+    <rect width="1000" height="1000" filter="url(#hojas)" opacity=".55"/>
+    <rect width="1000" height="1000" filter="url(#manchas)"/>
+    <g fill="#020503">${mull}</g>
+  </g>
+  <circle cx="500" cy="500" r="430" fill="none" stroke="#4d6a51" stroke-width="84"/>
+  <circle cx="500" cy="500" r="430" fill="none" stroke="url(#met)" stroke-width="76"/>
+  <path d="${B}" fill="none" stroke="#4d6a51" stroke-width="92" stroke-linejoin="miter"/>
+  <path d="${B}" fill="none" stroke="url(#met)" stroke-width="84" stroke-linejoin="miter"/>
+  </svg>`;
+}
+
+// ---------- textura de metal gastado (manchas y rayones) ----------
+function texturaMetal() {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); const r = rng(42);
+  for (let i = 0; i < 260; i++) {
+    const x = r() * 512, y = r() * 512, s = 4 + r() * 38;
+    const gr = g.createRadialGradient(x, y, 0, x, y, s);
+    const dark = r() < .7;
+    gr.addColorStop(0, dark ? `rgba(30,45,38,${.25 + r() * .35})` : `rgba(255,255,255,${.2 + r() * .3})`);
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(x - s, y - s, 2 * s, 2 * s);
+  }
+  g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 1;
+  for (let i = 0; i < 90; i++) { const x = r() * 512, y = r() * 512, l = 10 + r() * 50, a = r() * Math.PI;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+  return c.toDataURL();
+}
+
+// ---------- grano de película ----------
+const granos = [];
+function prepararGrano() {
+  for (let k = 0; k < 6; k++) {
+    const c = document.createElement('canvas'); c.width = 960; c.height = 540; const g = c.getContext('2d');
+    const d = g.createImageData(960, 540), r = rng(100 + k);
+    for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    g.putImageData(d, 0, 0); granos.push(c);
+  }
+}
+
+// ---------- polvo en el aire ----------
+const polvo = (() => { const r = rng(7); return Array.from({ length: 220 }, () => ({
+  x: r() * W, y: r() * H, z: .3 + r() * 1.4, vx: (r() - .5) * 14, vy: -4 - r() * 10, f: r() * 6.28 })); })();
+
+let MET = '';
+function montar() {
+  $('#emblema').src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(emblemaSVG());
+  MET = texturaMetal();
+  const t = C.titulo, html = `<span class="grande">${t[0]}</span>${t.slice(1)}`;
+  $$('.letras').forEach((e) => e.innerHTML = html);
+  $('#sello .rojo').textContent = C.estudio[0]; $('#sello .gris').textContent = C.estudio[1];
+  $$('#sub .t1, #sub .t2').forEach((e) => e.textContent = C.subtitulo);
+  $('#vision .peq').textContent = C.vision[0]; $('#vision .gr').textContent = C.vision[1];
+  $('#fecha').textContent = C.fecha;
+  const n = $('#cuenta .num');
+  n.innerHTML = C.etiquetas_cuenta.map((l, i) => (i ? '<div class="sep">:</div>' : '') +
+    `<div class="grupo"><span class="d">00</span><span class="lab">${l}</span></div>`).join('');
+  prepararGrano();
+}
+
+// Coloca el arco alrededor de la primera letra, las líneas del subtítulo y el sello (se mide con las fuentes ya cargadas)
+window.__ajustar = () => {
+  const cont = $('#titulo').getBoundingClientRect();
+  const g = $('.letras.metal .grande').getBoundingClientRect();
+  const todo = $('.letras.metal');
+  const rango = document.createRange(); rango.selectNodeContents(todo); const tr = rango.getBoundingClientRect();
+  const x0 = g.left - cont.left, y0 = g.top - cont.top, gw = g.width, gh = g.height;
+  const L = tr.left - cont.left, R = tr.right - cont.left;
+  // arco: nace arriba a la derecha de la B, la rodea por la izquierda y corre por debajo del título
+  const cx = x0 + gw * .55, top = y0 + gh * .12, bot = y0 + gh * .98;
+  const d = `M ${cx + gw * .55} ${top - 8} C ${x0 - gw * .9} ${top - 30}, ${x0 - gw * .95} ${bot + 10}, ${cx + gw * .3} ${bot + 6}`;
+  $('#arco').innerHTML = `
+    <defs><linearGradient id="am" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8f5"/><stop offset=".45" stop-color="#8e9b94"/><stop offset=".55" stop-color="#e7ede9"/><stop offset="1" stop-color="#56625b"/></linearGradient></defs>
+    <path d="${d}" fill="none" stroke="#06120a" stroke-width="46" stroke-linecap="round" style="filter:drop-shadow(0 0 22px rgba(80,255,110,.55))"/>
+    <path d="${d}" fill="none" stroke="rgba(185,255,170,.95)" stroke-width="30" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="url(#am)" stroke-width="24" stroke-linecap="round"/>`;
+  // líneas del subtítulo: del final de la B hasta el final del título
+  const s = $('#sub'); s.querySelectorAll('.linea').forEach((e) => e.remove());
+  const sl = x0 + gw * 1.05, sw = R - sl - 10;
+  for (const y of [-22, 114]) { const l = document.createElement('div'); l.className = 'linea';
+    l.style.left = sl + 'px'; l.style.width = sw + 'px'; l.style.top = y + 'px'; s.appendChild(l); }
+  const se = $('#sello'); se.style.left = (L + (R - L) * .42) + 'px'; se.style.transform = 'none';
+};
+
+function rayos(t, luz) {
+  const cv = $('#rayos'), g = cv.getContext('2d');
+  g.clearRect(0, 0, W, H);
+  if (luz <= 0) return;
+  g.globalCompositeOperation = 'lighter';
+  const ox = 960, oy = 470;
+  // resplandor general detrás del emblema
+  let gr = g.createRadialGradient(ox, oy, 0, ox, oy, 900);
+  gr.addColorStop(0, `rgba(140,255,130,${.22 * luz})`); gr.addColorStop(.4, `rgba(60,190,70,${.08 * luz})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  // haces radiales
+  const r = rng(5);
+  for (let i = 0; i < 26; i++) {
+    const a = r() * Math.PI * 2 + t * .02 * (r() - .5), ancho = .02 + r() * .06, largo = 700 + r() * 700;
+    const fl = .6 + .4 * Math.sin(t * (0.7 + r()) + i);
+    const alfa = (.05 + r() * .08) * luz * fl;
+    gr = g.createRadialGradient(ox, oy, 0, ox, oy, largo);
+    gr.addColorStop(0, `rgba(200,255,180,${alfa})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.beginPath(); g.moveTo(ox, oy);
+    g.arc(ox, oy, largo, a - ancho, a + ancho); g.closePath(); g.fill();
+  }
+  // haces que caen desde arriba (como luz entrando por una ventana)
+  for (let i = 0; i < 5; i++) {
+    const x = 640 + i * 150 + Math.sin(t * .3 + i) * 20, w0 = 30 + i * 6, w1 = 260 + i * 40;
+    const a = (.06 + .03 * Math.sin(t * .9 + i * 2)) * luz;
+    gr = g.createLinearGradient(0, -100, 0, H);
+    gr.addColorStop(0, `rgba(190,255,170,${a * 1.6})`); gr.addColorStop(.7, `rgba(90,200,90,${a * .5})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.beginPath();
+    g.moveTo(x - w0, -100); g.lineTo(x + w0, -100); g.lineTo(x + w1 - 180, H); g.lineTo(x - w1 - 180, H); g.closePath(); g.fill();
+  }
+  // polvo iluminado
+  for (const p of polvo) {
+    const x = ((p.x + p.vx * t * p.z) % W + W) % W, y = ((p.y + p.vy * t * p.z) % H + H) % H;
+    const cerca = 1 - Math.min(1, Math.hypot(x - ox, y - oy) / 900);
+    const a = (.25 + .75 * cerca) * luz * (.5 + .5 * Math.sin(t * 2 + p.f));
+    g.fillStyle = `rgba(210,255,200,${a * .7})`;
+    g.beginPath(); g.arc(x, y, 1.2 * p.z, 0, 6.29); g.fill();
+  }
+  g.globalCompositeOperation = 'source-over';
+}
+
+function cuentaTexto(t) {
+  const c = C.cuenta_regresiva;
+  let s = (((c.meses * 30 + c.dias) * 24 + c.horas) * 60 + c.minutos) * 60 + c.segundos;
+  s = Math.max(0, s - Math.floor(Math.max(0, t - T.cuenta - .5)));
+  const seg = s % 60, min = Math.floor(s / 60) % 60, hor = Math.floor(s / 3600) % 24, dias = Math.floor(s / 86400);
+  return [Math.floor(dias / 30), dias % 30, hor, min, seg].map((v) => String(v).padStart(2, '0'));
+}
+
+window.__seek = (t) => {
+  const golpe = T.golpe_titulo;
+  // ---- luz: se enciende con parpadeos, sube, explota en el golpe y se asienta ----
+  const enc = T.luz_enciende;
+  let luz = 0;
+  if (t > enc) luz = (t < enc + .12 ? .5 : t < enc + .3 ? .08 : t < enc + .45 ? .6 : t < enc + .55 ? .2 : 1) * lerp(.35, 1, eio(prog(t, enc, enc + 2.2)));
+  luz *= 1 + 1.3 * Math.exp(-Math.max(0, t - golpe) * 2.5) * (t >= golpe ? 1 : 0);
+  luz = Math.max(luz, .04);
+
+  // ---- cámara: empieza muy cerca del vitral y se aleja hasta ver el emblema completo ----
+  const pc = eio(prog(t, 0, golpe));
+  let esc = lerp(2.5, 1.04, pc) + .07 * prog(t, golpe, T.fin);
+  let ty = lerp(380, 0, pc);
+  let sx = 0, sy = 0;
+  if (t > golpe && t < golpe + .8) { const k = Math.exp(-(t - golpe) * 6); sx = Math.sin(t * 90) * 14 * k; sy = Math.cos(t * 77) * 10 * k; }
+  $('#mundo').style.transform = `translate(${sx}px, ${ty + sy}px) scale(${esc})`;
+  $('#emblema').style.filter = `brightness(${(.12 + .72 * luz).toFixed(3)}) saturate(1.05) contrast(1.12)`;
+  rayos(t, luz);
+
+  // ---- título ----
+  const tit = $('#titulo');
+  const salida = prog(t, T.titulo_sale, T.titulo_sale + .9);
+  tit.style.opacity = 1 - salida;
+  tit.style.transform = `translate(${sx * .6}px, ${sy * .6}px) scale(${(1 + .05 * prog(t, golpe, T.titulo_sale) + .04 * salida).toFixed(4)})`;
+
+  // siluetas gigantes que pasan frente a la cámara y caen en su lugar
+  const sil = $('.letras.sil');
+  const ps = prog(t, T.siluetas_desde, golpe);
+  if (t < T.siluetas_desde || t > golpe + .3) sil.style.opacity = 0;
+  else {
+    const k = ein(ps);
+    sil.style.opacity = t > golpe ? 1 - prog(t, golpe, golpe + .3) : clamp(ps * 6);
+    sil.style.transform = `skewX(-9deg) translateX(${lerp(1500, 0, k)}px) scale(${lerp(7, 1, k)})`;
+  }
+  const vis = t < golpe ? 0 : clamp((t - golpe) / .12);
+  for (const s of ['.halo', '.metal', '.filo', '#arco']) $(`#titulo ${s}`).style.opacity = vis;
+  $('#sello').style.opacity = clamp((t - golpe - .35) / .5);
+  $('#sello').style.marginTop = (lerp(-14, 0, eout(prog(t, golpe + .35, golpe + .9)))) + 'px';
+
+  // brillo que recorre el metal
+  const barrido = (a) => lerp(130, -30, eio(prog(t, a, a + 1.4)));
+  const b1 = barrido(T.brillo_1), b2 = barrido(T.brillo_2);
+  const golpeBrillo = Math.exp(-Math.max(0, t - golpe) * 3);
+  const m = $('.letras.metal');
+  m.style.backgroundImage = [
+    'linear-gradient(100deg, transparent 44%, rgba(255,255,255,.95) 50%, transparent 56%)',
+    'linear-gradient(100deg, transparent 44%, rgba(220,255,220,.8) 50%, transparent 56%)',
+    `linear-gradient(rgba(220,255,215,${(.55 * golpeBrillo).toFixed(3)}), rgba(220,255,215,${(.55 * golpeBrillo).toFixed(3)}))`,
+    `url(${MET})`,
+    'linear-gradient(180deg, #fbfdfb 0%, #ccd5d0 24%, #8c9a92 46%, #f0f5f1 52%, #a9b5ae 70%, #6b7871 86%, #9ba8a0 100%)'
+  ].join(',');
+  m.style.backgroundSize = '300% 100%, 300% 100%, 100% 100%, 520px 520px, 100% 100%';
+  m.style.backgroundPosition = `${b1}% 0, ${b2}% 0, 0 0, 0 0, 0 0`;
+
+  // subtítulo: se abre desde el centro
+  const ps2 = eout(prog(t, T.subtitulo, T.subtitulo + .7));
+  const sub = $('#sub');
+  sub.style.opacity = clamp((t - T.subtitulo) / .2);
+  sub.style.clipPath = `inset(-60px ${50 - 50 * ps2}% -60px ${50 - 50 * ps2}%)`;
+
+  // ---- textos finales ----
+  const v = ventana(t, T.vision, T.fecha - .2, .7, .6);
+  const ve = $('#vision'); ve.style.opacity = v;
+  ve.style.transform = `scale(${lerp(.94, 1.02, prog(t, T.vision, T.fecha))})`;
+  const hp = lerp(120, -20, prog(t, T.vision, T.fecha));
+  const gr = $('#vision .gr');
+  gr.style.backgroundImage = 'linear-gradient(100deg, transparent 42%, rgba(255,255,255,.95) 50%, transparent 58%),' +
+    'linear-gradient(90deg, #ff9fd8 0%, #b9a4ff 22%, #8fe6ff 45%, #ffffff 55%, #9ff7d0 72%, #ffd59f 100%)';
+  gr.style.backgroundSize = '300% 100%, 100% 100%';
+  gr.style.backgroundPosition = `${hp}% 0, 0 0`;
+  ve.querySelector('.peq').style.letterSpacing = lerp(.55, .4, prog(t, T.vision, T.vision + 2)) + 'em';
+
+  const f = ventana(t, T.fecha, T.cuenta - .2, .6, .5);
+  const fe = $('#fecha'); fe.style.opacity = f;
+  fe.style.letterSpacing = lerp(.3, .22, eout(prog(t, T.fecha, T.cuenta))) + 'em';
+
+  const cu = $('#cuenta'); cu.style.opacity = ventana(t, T.cuenta, T.fin + 1, .6, .1);
+  const ds = cuentaTexto(t);
+  cu.querySelectorAll('.d').forEach((e, i) => e.textContent = ds[i]);
+
+  // ---- destello del golpe, grano y fundidos ----
+  $('#flash').style.opacity = t >= golpe ? (.9 * Math.exp(-(t - golpe) * 5)).toFixed(3) : 0;
+  const gcv = $('#grano'), gg = gcv.getContext('2d');
+  gg.drawImage(granos[Math.floor(t * 24) % granos.length], 0, 0);
+  $('#negro').style.opacity = Math.max(1 - prog(t, 0, .8), prog(t, T.fin - .7, T.fin));
+};
+
+montar();
+if (!location.search.includes('render')) {
+  // Vista previa en el navegador: se reproduce sola en bucle y se adapta al tamaño de la ventana
+  const ajustarVentana = () => { const k = Math.min(innerWidth / W, innerHeight / H);
+    $('#escena').style.transform = `translate(${(innerWidth - W * k) / 2}px, ${(innerHeight - H * k) / 2}px) scale(${k})`; };
+  addEventListener('resize', ajustarVentana); ajustarVentana();
+  document.fonts.ready.then(() => { window.__ajustar(); const t0 = performance.now();
+    const loop = () => { window.__seek(((performance.now() - t0) / 1000) % T.fin); requestAnimationFrame(loop); }; loop(); });
+}
+</script>
+</body>
+</html>
